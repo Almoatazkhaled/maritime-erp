@@ -1,0 +1,2 @@
+export type User={id:string;name:string;email:string;password:string;role:'admin'|'employee';active:boolean;mustChangePassword:boolean};
+export const users:User[]=[{id:'USR-001',name:'Alex Morgan',email:'admin@example.com',password:'Admin123!',role:'admin',active:true,mustChangePassword:false},...['Omar Hassan','Sara Adel','Maya Ali'].map((name,i):User=>({id:`USR-00${i+2}`,name,email:['operations@example.com','finance@example.com','docs@example.com'][i],password:'Employee123!',role:'employee',active:true,mustChangePassword:false}))];

@@ -1,0 +1,240 @@
+/* Login V2 — compact, unified layout, scoped to authentication only. */
+.mp-auth-screen {
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 4vw, 60px);
+  background:
+    radial-gradient(ellipse at 95% 12%, #176b7099 0, transparent 42%),
+    radial-gradient(ellipse at 5% 95%, #14475980 0, transparent 45%),
+    #102c3e;
+  color: #19384b;
+}
+.mp-auth.mp-auth-compact {
+  width: min(100%, 1080px);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  min-block-size: 590px;
+  min-height: 590px;
+  border: 1px solid #ffffff44;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 24px 80px #041a2c70;
+}
+.mp-auth-compact .mp-auth-main {
+  min-block-size: 0;
+  padding: 35px clamp(28px, 4vw, 56px) 25px;
+  display: flex;
+  align-items: stretch;
+}
+.mp-auth-compact .mp-auth-header,
+.mp-auth-compact .mp-auth-footer,
+.mp-auth-compact .mp-auth-form {
+  width: min(100%, 420px);
+  margin-inline: auto;
+}
+.mp-auth-compact .mp-auth-header {
+  gap: 12px;
+  padding-block-end: 19px;
+  border-block-end: 1px solid #e8eef1;
+}
+.mp-auth-compact .mp-auth-brand { gap: 9px; min-width: 0; }
+.mp-auth-compact .mp-auth-logo {
+  inline-size: 41px;
+  block-size: 41px;
+  flex: none;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.mp-auth-compact .mp-auth-brand strong {
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -.65px;
+}
+.mp-auth-compact .mp-auth-brand small {
+  font-size: 8px;
+  margin-block-start: 3px;
+  letter-spacing: 1.65px;
+}
+.mp-auth-compact .mp-language { min-height: 36px; border-radius: 8px; padding: 3px; }
+.mp-auth-compact .mp-language > svg { margin-inline: 3px 1px; }
+.mp-auth-compact .mp-language > button { min-width: 28px; height: 28px; }
+.mp-auth-compact .mp-auth-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 30px 26px;
+}
+.mp-auth-compact h1 {
+  font-size: 31px;
+  line-height: 1.25;
+  letter-spacing: -1px;
+  margin-block: 0 8px;
+  font-weight: 740;
+}
+.mp-auth-compact .mp-auth-lead {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #647b8b;
+  margin-block-end: 26px;
+  max-width: none;
+}
+.mp-auth-compact .ant-form-item { margin-block-end: 17px; }
+.mp-auth-compact .ant-form-item-label { padding-block-end: 7px; }
+.mp-auth-compact .ant-form-item-label > label,
+.mp-auth-compact .mp-auth-password-heading > label {
+  color: #294759;
+  font-weight: 650;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.mp-auth-compact .mp-auth-password-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block-end: 7px;
+}
+.mp-auth-compact .mp-auth-password-heading > button { font-size: 12px; font-weight: 650; }
+/* Keep ONE border and ONE background. Ant Design is responsible for icons/visibility. */
+.mp-auth-compact .ant-form .ant-input-affix-wrapper {
+  inline-size: 100%;
+  min-block-size: 49px;
+  padding: 0 13px;
+  gap: 9px;
+  border: 1px solid #d7e3e9;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px #243e5005;
+  align-items: center;
+  transition: border-color .15s, box-shadow .15s;
+}
+.mp-auth-compact .ant-form .ant-input-affix-wrapper .ant-input-prefix {
+  margin: 0;
+  color: #6f8594;
+  flex: none;
+}
+.mp-auth-compact .ant-form .ant-input-affix-wrapper .ant-input-suffix {
+  margin: 0;
+  flex: none;
+}
+.mp-auth-compact .ant-form .ant-input-affix-wrapper input.ant-input {
+  background: #fff!important;
+  border: 0!important;
+  border-radius: 0!important;
+  padding: 0!important;
+  margin: 0!important;
+  outline: none!important;
+  box-shadow: none!important;
+  height: 45px;
+  line-height: normal;
+  color: #233d50;
+  font-size: 14px;
+  min-width: 0;
+}
+.mp-auth-compact .ant-form .ant-input-affix-wrapper input.ant-input::placeholder { color: #8799a6; opacity: 1; }
+/* Browsers paint saved credentials blue. Paint the same white as the wrapper instead. */
+.mp-auth-compact .ant-form .ant-input-affix-wrapper input.ant-input:-webkit-autofill,
+.mp-auth-compact .ant-form .ant-input-affix-wrapper input.ant-input:-webkit-autofill:hover,
+.mp-auth-compact .ant-form .ant-input-affix-wrapper input.ant-input:-webkit-autofill:focus,
+.mp-auth-compact .ant-form .ant-input-affix-wrapper input.ant-input:autofill {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset!important;
+  box-shadow: 0 0 0 1000px #fff inset!important;
+  -webkit-text-fill-color: #233d50!important;
+  caret-color: #233d50;
+}
+.mp-auth-compact .ant-form .ant-input-affix-wrapper:hover { border-color: #9bbebc; }
+.mp-auth-compact .ant-form .ant-input-affix-wrapper-focused,
+.mp-auth-compact .ant-form .ant-input-affix-wrapper:focus-within {
+  border-color: #13877f;
+  box-shadow: 0 0 0 3px #13877f15;
+}
+.mp-auth-compact .ant-form .ant-input-affix-wrapper-status-error { border-color: #d95d63; }
+.mp-auth-compact .ant-input-password-icon { color: #687f8e!important; font-size: 17px; }
+.mp-auth-compact .mp-auth-submit.ant-btn {
+  margin-block-start: 4px;
+  height: 48px;
+  font-size: 14px;
+  border-radius: 8px;
+  background: #087f78;
+  box-shadow: 0 3px 8px #087f7826;
+}
+.mp-auth-compact .mp-auth-restricted {
+  align-items: center;
+  justify-content: center;
+  line-height: 1.55;
+  font-size: 11px;
+  color: #728591;
+  margin-block-start: 18px;
+}
+.mp-auth-compact .mp-auth-footer {
+  padding-block-start: 17px;
+  border-block-start: 1px solid #e8eef1;
+  font-size: 11px;
+  color: #738896;
+}
+.mp-auth-compact .mp-auth-visual {
+  margin: 9px;
+  margin-inline-start: 0;
+  border-radius: 15px;
+  min-block-size: 0;
+  display: flex;
+  align-items: flex-end;
+}
+.mp-auth-compact .mp-auth-visual::before { background-position: center 46%; }
+.mp-auth-compact .mp-auth-visual::after {
+  background: linear-gradient(180deg, #071f3000 0%, #071f300b 27%, #071f3044 55%, #071f30f0 100%);
+}
+.mp-auth-compact .mp-auth-visual-content { padding: 31px; }
+.mp-auth-compact .mp-auth-visual h2 {
+  font-size: clamp(25px, 2.1vw, 33px);
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -.6px;
+  max-width: 380px;
+  margin: 0;
+}
+.mp-auth-compact .mp-auth-visual p {
+  margin-block-start: 11px;
+  line-height: 1.65;
+  font-size: 12px;
+  color: #e1ebf0;
+  max-width: 355px;
+}
+html[lang=ar] .mp-auth-compact h1 {
+  line-height: 1.45;
+  font-size: 30px;
+  letter-spacing: 0;
+}
+html[lang=ar] .mp-auth-compact .mp-auth-lead {
+  line-height: 1.85;
+}
+html[lang=ar] .mp-auth-compact .mp-auth-visual h2 {
+  font-size: clamp(25px, 2.1vw, 32px);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+@media (max-width: 790px) {
+  .mp-auth-screen { padding: 18px; }
+  .mp-auth.mp-auth-compact {
+    grid-template-columns: 1fr;
+    width: min(100%, 480px);
+    min-height: 0;
+    min-block-size: 0;
+  }
+  .mp-auth-compact .mp-auth-main { padding: 26px 28px 21px; min-height: 0; }
+  .mp-auth-compact .mp-auth-visual { display: none; }
+  .mp-auth-compact .mp-auth-center { padding-block: 25px 22px; }
+}
+@media (max-width: 390px) {
+  .mp-auth-screen { padding: 12px; }
+  .mp-auth-compact .mp-auth-main { padding: 22px 19px 18px; }
+  .mp-auth-compact .mp-auth-brand { gap: 6px; }
+  .mp-auth-compact .mp-auth-logo { inline-size: 35px; block-size: 35px; }
+  .mp-auth-compact .mp-auth-brand strong { font-size: 15px; }
+  .mp-auth-compact .mp-auth-brand small { font-size: 7px; letter-spacing: 1px; }
+  .mp-auth-compact .mp-auth-header { gap: 8px; }
+  .mp-auth-compact .mp-language > svg { display: none; }
+  .mp-auth-compact h1 { font-size: 27px; }
+}
