@@ -1,0 +1,49 @@
+/* Compact KPI layout. Logical dimensions and placement follow document direction. */
+.mp-kpi-grid {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+  margin-block-end:17px;align-items:stretch;
+}
+.mp-kpi-grid.mp-kpi-exports {grid-template-columns:repeat(3,minmax(0,1fr));padding-block:0 17px;padding-inline:17px;margin-block-end:0}
+.mp-kpi,.mp-kpi-segment {--kpi-ink:#53677a;--kpi-wash:#eef2f6;--kpi-bar:#869aab}
+.mp-kpi.tone-amber,.mp-kpi-segment.tone-amber {--kpi-ink:#a57420;--kpi-wash:#fff3dd;--kpi-bar:#d6a64a}
+.mp-kpi.tone-blue,.mp-kpi-segment.tone-blue {--kpi-ink:#416fba;--kpi-wash:#eaf1fb;--kpi-bar:#648ccc}
+.mp-kpi.tone-green,.mp-kpi-segment.tone-green {--kpi-ink:#268056;--kpi-wash:#e7f6ed;--kpi-bar:#4a9d75}
+.mp-kpi.tone-red,.mp-kpi-segment.tone-red {--kpi-ink:#b94656;--kpi-wash:#fcebee;--kpi-bar:#d77d89}
+.mp-kpi.tone-teal,.mp-kpi-segment.tone-teal {--kpi-ink:#087f78;--kpi-wash:#e6f4f1;--kpi-bar:#15988b}
+.mp-kpi.tone-purple,.mp-kpi-segment.tone-purple {--kpi-ink:#7654b2;--kpi-wash:#f2edfb;--kpi-bar:#967ac7}
+.app .mp-kpi {
+  appearance:none;display:flex;flex-direction:column;justify-content:space-between;gap:6px;
+  inline-size:100%;min-inline-size:0;min-block-size:108px;padding-block:11px;padding-inline:16px;
+  background:#fff;border:1px solid #dce5ec;border-radius:12px;box-shadow:0 2px 7px #102c4010;
+  color:#19384b;text-align:start;font:inherit;cursor:pointer;
+  transition:background .18s,border-color .18s,box-shadow .18s,transform .18s;
+}
+.app .mp-kpi:hover:not(:disabled) {transform:translateY(-2px);border-color:var(--kpi-bar);box-shadow:0 6px 16px #102c4012}
+.app .mp-kpi.is-active {border-color:var(--kpi-bar);background:color-mix(in srgb,var(--kpi-wash) 28%,white);box-shadow:0 0 0 1px var(--kpi-bar)}
+.app .mp-kpi:focus-visible {outline:2px solid var(--kpi-ink);outline-offset:3px}
+.mp-kpi-heading,.mp-kpi-progress,.mp-kpi-action {display:flex;align-items:center;justify-content:space-between;gap:8px;min-inline-size:0}
+.mp-kpi-label {font-size:12px;font-weight:650;line-height:1.35;color:#435c6f;overflow-wrap:anywhere}
+.mp-kpi-icons {display:flex;align-items:center;gap:6px;flex:none}
+.mp-kpi-icon {display:grid;place-items:center;inline-size:30px;block-size:30px;border-radius:8px;color:var(--kpi-ink);background:var(--kpi-wash)}
+.mp-kpi-icon svg {inline-size:17px;block-size:17px}
+.mp-kpi-selected {display:grid;place-items:center;inline-size:17px;block-size:17px;border-radius:50%;color:#fff;background:var(--kpi-ink)}
+.mp-kpi-value {display:flex;align-items:baseline;gap:6px;min-inline-size:0;flex-wrap:wrap}
+.mp-kpi-count {font-family:Inter,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:clamp(25px,2.1vw,31px);font-weight:740;letter-spacing:-.045em;line-height:1.08;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;min-inline-size:0}
+.mp-kpi-unit {font-size:11px;color:#748697;font-weight:550;line-height:1.4}
+.mp-kpi.is-empty .mp-kpi-count {color:#899ba8}
+.mp-kpi-progress {gap:9px}
+.mp-kpi-track {display:flex;flex:1;min-inline-size:0;block-size:5px;border-radius:8px;overflow:hidden;background:#e9eef2}
+.mp-kpi-fill,.mp-kpi-segment {display:block;flex:none;block-size:100%;background:var(--kpi-bar);transition:inline-size .25s ease}
+.mp-kpi-percent {font-family:Inter,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--kpi-ink);font-size:10px;font-weight:700;min-inline-size:28px;direction:ltr;text-align:end}
+.mp-kpi-action {color:var(--kpi-ink);font-size:11px;font-weight:600}
+.mp-kpi-action svg {flex:none}
+.app .mp-kpi:disabled {cursor:wait}
+.mp-kpi-skeleton {display:flex;flex-direction:column;justify-content:center;gap:12px}
+.mp-kpi-skeleton i {display:block;block-size:12px;border-radius:5px;background:linear-gradient(100deg,#e7edf1 25%,#f4f7f9 50%,#e7edf1 75%);background-size:250% 100%;animation:kpi-shimmer 1.3s infinite}
+.mp-kpi-skeleton i:nth-child(1) {inline-size:65%}
+.mp-kpi-skeleton i:nth-child(2) {inline-size:35%;block-size:27px}
+.mp-kpi-skeleton i:nth-child(3) {inline-size:100%;block-size:5px}
+@keyframes kpi-shimmer {from{background-position:100% 0}to{background-position:0 0}}
+@media(max-width:1150px) {.mp-kpi-grid {grid-template-columns:repeat(2,minmax(0,1fr))}.mp-kpi-grid.mp-kpi-exports {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:575px) {.mp-kpi-grid,.mp-kpi-grid.mp-kpi-exports {grid-template-columns:minmax(0,1fr)}.app .mp-kpi {min-block-size:100px}}
+@media(prefers-reduced-motion:reduce) {.app .mp-kpi,.mp-kpi-fill,.mp-kpi-segment {transition:none}.mp-kpi-skeleton i {animation:none}}

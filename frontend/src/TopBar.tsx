@@ -4,6 +4,7 @@ import type {MenuProps} from 'antd';
 import {ChromeIcon as I} from './ChromeIcons';
 import type {Session} from './authService';
 import './chrome.css';
+import {localizeValue} from './localization';
 
 type T=(s:string)=>string;
 type Result={id:string;title:string;module:string;onOpen:()=>void};
@@ -23,7 +24,7 @@ export function TopBar(p:Props){
   const [panel,setPanel]=useState<'search'|'notices'|null>(null);
   const [accountOpen,setAccountOpen]=useState(false);
   const role=t(user.role==='admin'?'chrome.administrator':'chrome.employee');
-  const initials=user.name.trim().split(/\s+/).slice(0,2).map(n=>Array.from(n)[0]).join('').toUpperCase();
+  const initials=localizeValue(user.name).trim().split(/\s+/).slice(0,2).map(n=>Array.from(n)[0]).join('').toUpperCase();
   useEffect(()=>{
     const shortcut=(e:KeyboardEvent)=>{
       if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setAccountOpen(false);setPanel('search');searchRef.current?.focus();}
@@ -35,12 +36,12 @@ export function TopBar(p:Props){
   },[]);
   useEffect(()=>{setPanel(null);setAccountOpen(false);},[p.page,user.id]);
   const menuItems:MenuProps['items']=[
-    {key:'identity',disabled:true,label:<div className="mp-account-identity"><strong><bdi>{user.name}</bdi></strong><span><bdi>{user.email}</bdi></span></div>},
+    {key:'identity',disabled:true,label:<div className="mp-account-identity"><strong><bdi>{localizeValue(user.name)}</bdi></strong><span><bdi>{user.email}</bdi></span></div>},
     {type:'divider'},
     {key:'password',icon:<I name="lock" size={17}/>,label:t('Change password')},
     {key:'logout',icon:<I name="logout" size={17}/>,label:t('Logout'),danger:true}
   ];
-  const num=(n:number)=>new Intl.NumberFormat(lang).format(n);
+  const num=(n:number)=>new Intl.NumberFormat('en-US').format(n);
   return <header className="mp-topbar" ref={root}>
     <div className="mp-topbar-leading">
       <button type="button" className="mp-icon-button mp-sidebar-toggle" title={t('Toggle sidebar')} aria-label={t('Toggle sidebar')} aria-expanded={!p.collapsed} onClick={()=>{setPanel(null);p.onToggleSidebar();}}><I name="menu" size={21}/></button>
@@ -65,7 +66,7 @@ export function TopBar(p:Props){
       <Dropdown open={accountOpen} onOpenChange={open=>{setAccountOpen(open);if(open)setPanel(null);}} trigger={['click']} placement={lang==='ar'?'bottomLeft':'bottomRight'} overlayClassName="mp-account-dropdown" menu={{items:menuItems,onClick:({key})=>{setAccountOpen(false);if(key==='password')p.onPassword();if(key==='logout')p.onLogout();}}}>
         <button type="button" className={'mp-account '+(accountOpen?'is-selected':'')} aria-label={t('Account')} aria-expanded={accountOpen}>
           <span className="mp-avatar"><bdi>{initials||'MP'}</bdi></span>
-          <span className="mp-account-label"><strong><bdi>{user.name}</bdi></strong><small>{role}</small></span>
+          <span className="mp-account-label"><strong><bdi>{localizeValue(user.name)}</bdi></strong><small>{role}</small></span>
           <I name="down" size={16}/>
         </button>
       </Dropdown>
